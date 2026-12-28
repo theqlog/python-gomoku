@@ -7,7 +7,7 @@ const greeting = byId('greeting-card');
 const banner = byId('game-over-banner');
 const submit = form.querySelector('[type=submit]');
 const message = document.createElement('p');
-message.className = 'text-warning text-center';
+message.className = 'game-message text-center';
 form.prepend(message);
 let canPlay = false;
 let leaving = false;
@@ -17,7 +17,7 @@ function updateForm() {
     const human = byId('pvp').checked;
     const join = human && byId('join-game-btn').checked;
     byId('join-game-btn').disabled = !human;
-    byId('game-info-wrapper').classList.toggle('opacity-50', !human);
+    byId('game-info-wrapper').classList.toggle('hidden', !human);
     byId('game-info').classList.toggle('hidden', join);
     byId('join-game').classList.toggle('hidden', !join);
     const input = form.elements['active-game-id'];
@@ -42,11 +42,11 @@ form.onsubmit = event => {
 
 function panel(text, action, label) {
     const box = document.createElement('div');
-    box.className = 'greeting-wrapper p-3 w-100 fs-4 text-warning text-center';
+    box.className = 'greeting-wrapper p-3 w-100 fs-4 game-message text-center';
     box.textContent = text;
     if (action) {
         const button = document.createElement('button');
-        button.className = 'btn btn-primary ms-3';
+        button.className = 'arcade-button m-2';
         button.textContent = label;
         button.onclick = action;
         box.append(button);

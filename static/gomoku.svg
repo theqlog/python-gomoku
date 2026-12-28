@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250">
+<defs>
+ <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#804427" stroke-width="3"/></pattern>
+ <g id="stone" stroke="#191d37" stroke-width="3">
+ <circle cy="4" r="18" fill="#191d37"/><circle r="18"/>
+ <path d="M-11-4Q-10-10-4-11" stroke="white" opacity=".65" stroke-linecap="round" fill="none"/>
+ </g>
+ <path id="star" d="M0-17Q2-2 15 0Q2 2 0 17Q-2 2-15 0Q-2-2 0-17" fill="#fff5bd"/>
+</defs>
+<rect width="480" height="250" fill="#ac9bfa"/>
+<path stroke="#c4b5ff" stroke-width="96" stroke-dasharray="3 14" d="M0 270L270 0M210 250L480-20"/>
+<use href="#star" x="75" y="115"/><use href="#star" x="404" y="150"/>
+<g transform="translate(241 119) rotate(-11) scale(1 .84)">
+<rect x="-115" y="-105" width="230" height="232" rx="11" fill="#a95c35" stroke="#191d37" stroke-width="4"/>
+<rect x="-115" y="-115" width="230" height="230" rx="11" fill="#ffc869" stroke="#191d37" stroke-width="4"/>
+<rect x="-84" y="-84" width="168" height="168" fill="url(#grid)" stroke="#804427" stroke-width="1.5"/>
+<g fill="#323653"><use href="#stone" x="-84" y="84"/><use href="#stone" x="-42" y="42"/><use href="#stone"/><use href="#stone" x="42" y="-42"/><use href="#stone" x="84" y="-84"/></g>
+<g fill="#fffbee"><use href="#stone" x="-42" y="-42"/><use href="#stone" x="-42"/><use href="#stone" y="42"/><use href="#stone" x="42" y="42"/></g>
+<path d="M-84 84L84-84" stroke="#ff674a" stroke-width="6" stroke-linecap="round"/>
+</g></svg>

@@ -1,0 +1,67 @@
+/* Source: no-game-no-life/games/theme.css. Run sh sync-theme.sh after edits. */
+:root {
+  --ink: #191d37;
+  --muted: #41445b;
+  --paper: #fffcf2;
+  --canvas: #faf5e8;
+  --red: #df402d;
+  --danger: #ac291b;
+  --teal: #39bba5;
+  --lavender: #ac9bfa;
+  --gold: #ffca40;
+  --focus: #415cff;
+  --accent: var(--teal);
+  --outline: 3px solid var(--ink);
+  --lift: 6px 7px var(--ink);
+  --display: "Arial Black", system-ui, sans-serif;
+}
+body {
+  background: var(--canvas) radial-gradient(#ded8c8 .85px, transparent 1px) 0 0 / 16px 16px;
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+}
+.arcade-title {
+  font: 1000 clamp(2.25rem, 7vw, 3rem)/1 var(--display);
+  letter-spacing: -.065em;
+  margin: 0;
+}
+.arcade-label {
+  font: bold 13px/1.4 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.arcade-panel {
+  background: var(--paper);
+  border: var(--outline);
+  border-radius: 22px;
+  box-shadow: var(--lift);
+}
+.arcade-cover {
+  display: block;
+  width: 100%;
+  height: clamp(112px, 20vh, 180px);
+  object-fit: contain;
+  background: var(--accent);
+  border-bottom: var(--outline);
+}
+.arcade-button, .arcade-field {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  color: var(--ink);
+  background: white;
+}
+.arcade-button {
+  display: inline-block;
+  padding: .6rem 1rem;
+  background: var(--ink);
+  color: white;
+  font-weight: 750;
+  cursor: pointer;
+}
+.arcade-button.secondary { background: var(--accent); color: var(--ink); }
+.arcade-button:enabled:hover { background: var(--gold); color: var(--ink); }
+.arcade-button:disabled { opacity: .55; cursor: default; }
+:focus-visible, .btn-check:focus-visible + label {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
