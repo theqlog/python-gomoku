@@ -1,0 +1,10 @@
+*
+!config.py
+!main.py
+!requirements.txt
+!game/
+!static/
+!templates/
+**/.env*
+**/__pycache__/
+**/*.pyc

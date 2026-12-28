@@ -1,0 +1,9 @@
+services:
+  gomoku:
+    build: .
+    ports:
+      - "127.0.0.1:${GOMOKU_PORT:-8000}:8000"
+    environment:
+      RECONNECT_SECONDS: "${RECONNECT_SECONDS:-90}"
+    restart: unless-stopped
+    init: true

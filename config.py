@@ -3,6 +3,7 @@ Configuration settings for the FastAPI Gomoku game
 """
 
 from pydantic_settings import BaseSettings
+from pydantic import PositiveInt
 from typing import Optional
 import os
 from pathlib import Path
@@ -20,7 +21,8 @@ class Settings(BaseSettings):
     number_of_col: int = 15
     game_type_single: str = 'single'
     game_type_pvp: str = 'pvp'
-    async_mode: str = 'eventlet'
+    async_mode: str = "asgi"
+    reconnect_seconds: PositiveInt = 90
     max_number_of_room: int = 100000
     ai_id: str = 'AI_0'
     
