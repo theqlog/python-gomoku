@@ -1,4 +1,7 @@
 import socketio
+import base64
+import secrets
+from fastapi.responses import JSONResponse, Response
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -40,6 +43,18 @@ async def index(request: Request):
     return templates.TemplateResponse(request=request, name='board_game.html',
                                       context=views.get_game_context(),
                                       headers={'Cache-Control': 'no-store'})
+
+
+@app.get('/stat', include_in_schema=False)
+async def stat(request: Request):
+    headers = {'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow'}
+    if not settings.stat_password:
+        return Response(status_code=404, headers=headers)
+    expected = b'Basic ' + base64.b64encode(('arcade:' + settings.stat_password).encode())
+    if not secrets.compare_digest(request.headers.get('authorization', '').encode(), expected):
+        headers['WWW-Authenticate'] = 'Basic realm="Game stats"'
+        return Response(status_code=401, headers=headers)
+    return JSONResponse(views.statistics(), headers=headers)
 
 
 @app.get('/health')

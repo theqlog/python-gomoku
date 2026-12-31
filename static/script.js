@@ -1,4 +1,11 @@
 'use strict';
+function browserId() {
+    try {
+        const id = localStorage.getItem('gomoku.browser') || crypto.randomUUID();
+        localStorage.setItem('gomoku.browser', id);
+        return id;
+    } catch { return null; }
+}
 const socket = io({path: new URL('socket.io', document.baseURI).pathname});
 const storageKey = 'gomoku.seat';
 const byId = id => document.getElementById(id);
@@ -34,6 +41,7 @@ form.onsubmit = event => {
     const data = new FormData(form);
     const join = data.has('active-game-id');
     socket.emit(join ? 'join_current_game' : 'init_game', {
+        browser: browserId(),
         gameID: Number(join ? data.get('active-game-id') : byId('game-id').textContent),
         gameType: data.get('game-type'),
         playerName: data.get('player-name')

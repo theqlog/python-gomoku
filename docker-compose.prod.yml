@@ -4,6 +4,7 @@ services:
     ports:
       - "127.0.0.1:${GOMOKU_PORT:-8000}:8000"
     environment:
+      STAT_PASSWORD: ${STAT_PASSWORD:-}
       RECONNECT_SECONDS: "${RECONNECT_SECONDS:-90}"
     restart: unless-stopped
     init: true

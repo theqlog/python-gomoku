@@ -1,5 +1,7 @@
 """One process owns the matches. A private seat token survives socket changes."""
 import asyncio
+import time
+from collections import Counter
 import secrets
 from dataclasses import dataclass, field
 
@@ -11,6 +13,8 @@ from .minimax import generate_next_move
 @dataclass
 class Match:
     game: Game
+    browsers: set[str] = field(default_factory=set)
+    activity: int = 0
     sockets: dict[str, str] = field(default_factory=dict)
     timers: dict[str, asyncio.TimerHandle] = field(default_factory=dict)
     scores: list[int] = field(default_factory=lambda: [0, 0])
@@ -21,6 +25,36 @@ class Match:
 games: dict[int, Match] = {}
 connections: dict[str, tuple[Match, str]] = {}
 sio = None
+
+
+since = time.time_ns() // 1000000
+counts = Counter()
+hours = Counter()
+browsers = set()
+
+
+def record_start(match):
+    match.activity = counts['last'] = time.time_ns() // 1000000
+    counts['started'] += 1
+    counts[match.game.game_type] += 1
+    browsers.update(match.browsers)
+    slot = match.activity // 3600000
+    hours[slot] += 1
+    for old in list(hours):
+        if old <= slot - 24:
+            del hours[old]
+
+
+def statistics():
+    now = time.time_ns() // 1000000
+    ongoing = [m for m in games.values() if m.activity and not m.game.game_over]
+    active = sum(now - m.activity < 900000 for m in ongoing)
+    return dict(since=since, now=now, active=active, idle=len(ongoing) - active,
+                waiting=sum(not m.activity for m in games.values()),
+                started=counts['started'], finished=counts['finished'],
+                browsers=len(browsers), last=counts.get('last'), hours=dict(hours),
+                extra={'Against AI': counts['single'], 'Two players': counts['pvp'],
+                       'Rematches': counts['rematches']})
 
 
 def set_socketio_server(server):
@@ -129,6 +163,11 @@ async def enter(sid, data, create):
     match.game.add_player(key, name.strip())
     if match.game.game_type == settings.game_type_single:
         match.game.add_player(settings.ai_id, 'Computer')
+    browser = data.get('browser')
+    if isinstance(browser, str) and len(browser) == 36 and len(browsers) < 100000:
+        match.browsers.add(browser)
+    if len(match.game.player_id) == 2:
+        record_start(match)
     await attach(match, key, sid)
 
 
@@ -147,6 +186,9 @@ async def handle_move(sid, data):
         ai_move = generate_next_move(game, move)
         if ai_move is not None and game.process_move(settings.ai_id, tuple(map(int, ai_move))):
             match.last = tuple(map(int, ai_move))
+    match.activity = counts['last'] = time.time_ns() // 1000000
+    if game.game_over:
+        counts['finished'] += 1
     if game.winning_line:
         match.scores[game.current_turn - 1] += 1
     await sync(match)
@@ -163,6 +205,8 @@ async def handle_rematch(sid, data):
         match.challenger = key
     else:
         game.rematch()
+        counts['rematches'] += 1
+        record_start(match)
         if game.game_type == settings.game_type_pvp:
             game.current_turn = 1 if game.number_of_games % 2 else 2
         match.last = match.challenger = None

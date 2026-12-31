@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     game_type_single: str = 'single'
     game_type_pvp: str = 'pvp'
     async_mode: str = "asgi"
+    stat_password: str = ""
     reconnect_seconds: PositiveInt = 90
     max_number_of_room: int = 100000
     ai_id: str = 'AI_0'
